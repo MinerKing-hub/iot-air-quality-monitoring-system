@@ -1,4 +1,4 @@
-# iot-air-quality-monitoring-system
+
 # Air Quality Monitoring System (IoT Capstone)
 
 Real-time IoT Air Quality Monitoring System built for the **SkillOrbit IoT & Robotics Capstone Project** using ESP32, MQ-135, DHT22, 16x2 I2C LCD, and ThingSpeak.
