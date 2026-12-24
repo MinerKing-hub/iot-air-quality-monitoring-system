@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "author": "Purva Patel",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -105.3, "left": -149.4, "attrs": {} },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "mq135_sim",
+      "top": 120,
+      "left": -170,
+      "attrs": { "label": "MQ-135 (Sim)" }
+    },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": -90, "left": 180, "attrs": { "pins": "i2c" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 110, "left": 210, "attrs": { "volume": "0.1" } },
+    { "type": "wokwi-led", "id": "led1", "top": 190, "left": 190, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 245, "left": 120, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "dht1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "dht1:SDA", "esp:4", "green", [ "v0" ] ],
+    [ "mq135_sim:VCC", "esp:5V", "red", [ "v0" ] ],
+    [ "mq135_sim:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "mq135_sim:SIG", "esp:34", "orange", [ "v0" ] ],
+    [ "lcd1:VCC", "esp:5V", "red", [ "h-20", "v200" ] ],
+    [ "lcd1:GND", "esp:GND.2", "black", [ "h-10", "v180" ] ],
+    [ "lcd1:SDA", "esp:21", "blue", [ "h-30", "v110" ] ],
+    [ "lcd1:SCL", "esp:22", "purple", [ "h-40", "v100" ] ],
+    [ "bz1:2", "esp:25", "yellow", [ "v0" ] ],
+    [ "bz1:1", "esp:GND.1", "black", [ "v0" ] ],
+    [ "esp:26", "r1:1", "red", [ "h0" ] ],
+    [ "r1:2", "led1:A", "red", [ "v0" ] ],
+    [ "led1:C", "esp:GND.1", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
